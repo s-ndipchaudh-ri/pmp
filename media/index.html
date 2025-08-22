@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PMP Assistant</title>
+    <link rel="stylesheet" href="__STYLE_RESET_URI__">
+    <link rel="stylesheet" href="__STYLE_VSCODE_URI__">
+    <link rel="stylesheet" href="__STYLE_MAIN_URI__">
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h1>🤖 PMP Assistant - Plan My Project</h1>
+            <div class="header-controls">
+                <button class="new-chat-btn" id="newChatBtn">New Chat</button>
+                <button class="roadmap-btn" id="roadmapBtn">🗺️ Roadmap</button>
+                <button class="config-btn" id="configBtn">Config</button>
+                <button class="delete-btn" id="deleteBtn" title="Clear Chat">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                        <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM12 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="chat-section" id="chatSection">
+                <div class="chat-layout">
+                    <div class="chat-sidebar">
+                        <div class="sidebar-header">
+                            <h3>💬 Chat History</h3>
+                            <button class="sidebar-toggle" id="sidebarToggleBtn">
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                                    <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="chat-history" id="chatHistory"></div>
+                        <div class="sidebar-footer">
+                            <button class="new-chat-sidebar-btn" id="newChatSidebarBtn">+ New Chat</button>
+                        </div>
+                    </div>
+                    <div class="chat-main">
+                        <div class="chat-header-main">
+                            <div class="chat-context-bar" id="chatContextBar">
+                                <div class="context-item">
+                                    <label>Role:</label>
+                                    <select id="roleSelector" onchange="updateContext()">
+                                        <option value="">Select Role</option>
+                                        <option value="developer">Developer</option>
+                                        <option value="pm">Project Manager</option>
+                                        <option value="designer">Designer</option>
+                                        <option value="qa">QA Engineer</option>
+                                        <option value="devops">DevOps</option>
+                                    </select>
+                                </div>
+                                <div class="context-item">
+                                    <label>Task:</label>
+                                    <select id="taskSelector" onchange="updateContext()">
+                                        <option value="">Select Task</option>
+                                    </select>
+                                </div>
+                                <div class="context-item">
+                                    <label>Phase:</label>
+                                    <span id="phaseDisplay">-</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-messages" id="chatMessages">__CHAT_MESSAGES_HTML__</div>
+                        <div class="chat-input-container">
+                            <div class="context-summary" id="contextSummary">
+                                <span class="context-text">Select role and task to start working...</span>
+                            </div>
+                            <div class="input-wrapper">
+                                <textarea id="messageInput" placeholder="Type your project planning question here..." rows="3" class="message-input"></textarea>
+                                <button id="sendButton">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="config-section" id="configSection" style="display: none;">
+                <div class="config-header">
+                    <h2>⚙️ Project Configuration</h2>
+                    <button class="back-btn">← Back to Chat</button>
+                </div>
+                <div class="config-tabs">
+                    <button class="tab-btn active" data-tab="project" id="tabProject">Project Details</button>
+                    <button class="tab-btn" data-tab="roles" id="tabRoles">Roles & Team</button>
+                    <button class="tab-btn" data-tab="phases" id="tabPhases">Phases & Stories</button>
+                    <button class="tab-btn" data-tab="tasks" id="tabTasks">Tasks & Subtasks</button>
+                </div>
+                <div class="tab-content">
+                    <div id="projectTab" class="tab-pane active">
+                        <!-- Existing Project Details form remains generated by TS script -->
+                    </div>
+                    <div id="rolesTab" class="tab-pane">
+                        <!-- Roles table generated by TS script -->
+                    </div>
+                    <div id="phasesTab" class="tab-pane">
+                        <!-- Phases/Stories content generated by TS script -->
+                    </div>
+                    <div id="tasksTab" class="tab-pane">
+                        <!-- Tasks/Subtasks content generated by TS script -->
+                    </div>
+                </div>
+            </div>
+            <div class="roadmap-section" id="roadmapSection" style="display: none;">
+                <div class="roadmap-header">
+                    <h2>🗺️ Project Roadmap</h2>
+                    <button class="back-btn">← Back to Chat</button>
+                </div>
+                <div class="roadmap-container" id="roadmapContainer"></div>
+            </div>
+        </div>
+    </div>
+    <script nonce="__NONCE__" src="__SCRIPT_MAIN_URI__"></script>
+</body>
+</html>
+
+

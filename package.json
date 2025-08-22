@@ -1,0 +1,91 @@
+{
+  "name": "vscode-pmp-assistant",
+  "displayName": "PMP - Plan My Project Assistant",
+  "description": "A full-screen Project Management Assistant with LLM model selection (ChatGPT, DeepSeek, etc.) and API key configuration",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:pmp-assistant.openChat"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "pmp-assistant.openChat",
+        "title": "Open PMP Assistant Full Screen",
+        "category": "PMP Assistant"
+      },
+      {
+        "command": "pmp-assistant.newChat",
+        "title": "New Chat (Full Screen)",
+        "category": "PMP Assistant"
+      },
+      {
+        "command": "pmp-assistant.clearChat",
+        "title": "Clear Chat (Full Screen)",
+        "category": "PMP Assistant"
+      },
+      {
+        "command": "pmp-assistant.setMessageLimit",
+        "title": "Set Message Limit",
+        "category": "PMP Assistant"
+      },
+      {
+        "command": "pmp-assistant.setContentLengthLimit",
+        "title": "Set Content Length Limit",
+        "category": "PMP Assistant"
+      },
+      {
+        "command": "pmp-assistant.configureLLM",
+        "title": "Configure LLM Model & API Key",
+        "category": "PMP Assistant"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "pmp-assistant.openChat"
+        },
+        {
+          "command": "pmp-assistant.newChat"
+        },
+        {
+          "command": "pmp-assistant.clearChat"
+        },
+        {
+          "command": "pmp-assistant.setMessageLimit"
+        },
+        {
+          "command": "pmp-assistant.setContentLengthLimit"
+        },
+        {
+          "command": "pmp-assistant.configureLLM"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "dev": "npm run watch & npm run watch:extension",
+    "watch:extension": "nodemon --watch out --exec \"code --extensionDevelopmentPath=$(pwd)\"",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "16.x",
+    "@types/vscode": "^1.74.0",
+    "@vscode/vsce": "^3.6.0",
+    "nodemon": "^3.0.2",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  }
+}
